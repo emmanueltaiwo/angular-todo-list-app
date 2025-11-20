@@ -3,10 +3,11 @@ import { AddTodoComponent } from './components/add-todo/add-todo.component';
 import { TodoItemComponent } from './components/todo-item/todo-item.component';
 import { Todo } from './model/todo.type';
 import { TodoStorageService } from './services/todo-storage.service';
+import { LucideAngularModule } from 'lucide-angular';
 
 @Component({
   selector: 'app-root',
-  imports: [AddTodoComponent, TodoItemComponent],
+  imports: [AddTodoComponent, TodoItemComponent, LucideAngularModule],
   template: `
     <main
       class="w-full min-h-screen px-4 py-8 sm:px-10 lg:px-14 flex justify-center bg-slate-100"
@@ -47,6 +48,7 @@ import { TodoStorageService } from './services/todo-storage.service';
             [todo]="todo"
             (deleteTodo)="deleteTodo($event)"
             (updateTodoStatus)="updateTodoStatus($event)"
+            (updateTodoTitle)="updateTodoTitle($event)"
           />
           }
         </ul>
@@ -96,6 +98,20 @@ export class AppComponent {
       return items.map((todo) => {
         if (todo.id === selectedTodo.id) {
           return { ...todo, completed: !todo.completed };
+        }
+
+        return todo;
+      });
+    });
+
+    this.todoStorageService.saveTodos(this.todoItems());
+  }
+
+  updateTodoTitle(selectedTodo: Todo) {
+    this.todoItems.update((items) => {
+      return items.map((todo) => {
+        if (todo.id === selectedTodo.id) {
+          return { ...todo, title: selectedTodo.title };
         }
 
         return todo;

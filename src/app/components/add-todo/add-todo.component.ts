@@ -1,10 +1,10 @@
 import { Component, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Todo } from '../../model/todo.type';
+import { LucideAngularModule, PlusIcon } from 'lucide-angular';
 
 @Component({
   selector: 'app-add-todo',
-  imports: [FormsModule],
+  imports: [FormsModule, LucideAngularModule],
   template: `
     <div
       class="flex flex-col gap-3 sm:flex-row sm:items-center rounded-2xl border border-slate-200/70 bg-white/80 p-3 shadow-lg shadow-slate-200 backdrop-blur"
@@ -21,7 +21,7 @@ import { Todo } from '../../model/todo.type';
         type="button"
         class="inline-flex w-full justify-center sm:w-auto sm:justify-start items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300 cursor-pointer"
       >
-        <span class="text-lg leading-none">+</span>
+        <lucide-angular [img]="PlusIcon" class="text-lg"></lucide-angular>
         Add
       </button>
     </div>
@@ -30,6 +30,8 @@ import { Todo } from '../../model/todo.type';
 export class AddTodoComponent {
   todoValue = signal('');
   addTodo = output<string>();
+
+  readonly PlusIcon = PlusIcon;
 
   createTodo() {
     this.addTodo.emit(this.todoValue());
