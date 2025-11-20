@@ -58,7 +58,6 @@ export class AppComponent {
   todoStorageService = inject(TodoStorageService);
   todoValue = signal('');
   todoItems = signal<Array<Todo>>([]);
-  localStorageKey = signal('todoItems');
 
   ngOnInit() {
     this.todoItems.set(this.todoStorageService.getTodos());
